@@ -1,0 +1,652 @@
+/* ==========================================================================
+   NEOBRUTALIST PENCIL SKETCH DESIGN SYSTEM
+   ========================================================================== */
+
+/* Theme Definitions */
+:root {
+  /* Default: Cyberpunk Yellow */
+  --primary: #FFD23F;
+  --primary-light: #FFF0BD;
+  --accent: #FF5964;
+  --accent-light: #FFE2E4;
+  --bg-color: #FAF6F0;
+  --grid-color: rgba(18, 18, 18, 0.05);
+  --dark: #121212;
+  --white: #FFFFFF;
+  --light-gray: #EAE5DD;
+  --shadow-color: #121212;
+  --note-yellow: #FEFDCC;
+  --note-pink: #FFD4EC;
+  --note-blue: #D0EEFF;
+  --note-green: #D2FFD6;
+  
+  --font-hand: 'Architects Daughter', cursive;
+  --font-sans: 'Outfit', sans-serif;
+  
+  /* Sketch Border */
+  --sketch-border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sketch-border-radius-reverse: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --sketch-border-radius-soft: 8px 12px 10px 9px / 11px 9px 12px 8px;
+}
+
+[data-theme="pink"] {
+  --primary: #FF9EC7;
+  --primary-light: #FFE0EE;
+  --accent: #8E7BFF;
+  --accent-light: #E7E3FF;
+  --bg-color: #FAF4F8;
+  --grid-color: rgba(18, 18, 18, 0.04);
+}
+
+[data-theme="green"] {
+  --primary: #76E2B1;
+  --primary-light: #E2FAF0;
+  --accent: #FF6B8B;
+  --accent-light: #FFE5EA;
+  --bg-color: #F1FAF6;
+  --grid-color: rgba(18, 18, 18, 0.04);
+}
+
+[data-theme="blue"] {
+  --primary: #6BA4FF;
+  --primary-light: #E5F0FF;
+  --accent: #FF8C32;
+  --accent-light: #FFEFE5;
+  --bg-color: #F4F8FA;
+  --grid-color: rgba(18, 18, 18, 0.04);
+}
+
+[data-theme="orange"] {
+  --primary: #FFAE73;
+  --primary-light: #FFEFE3;
+  --accent: #6C5CE7;
+  --accent-light: #EEEBFF;
+  --bg-color: #FAF5F2;
+  --grid-color: rgba(18, 18, 18, 0.04);
+}
+
+/* CSS Reset & General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--dark);
+  /* Sketch Graph Paper Background */
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border-left: 3px solid var(--dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: 3px solid var(--dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-hand);
+  color: var(--dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p, span, label, input, select, textarea, button {
+  font-family: var(--font-sans);
+}
+
+/* Sketchy Borders & Neobrutalism Cards */
+.sketch-card {
+  background: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius);
+  box-shadow: 6px 6px 0px var(--dark);
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+}
+
+.sketch-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--dark);
+}
+
+/* Buttons with sketchy neobrutalism style */
+.btn-sketch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--primary);
+  color: var(--dark);
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius-soft);
+  box-shadow: 4px 4px 0px var(--dark);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+}
+
+.btn-sketch:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--dark);
+  background: var(--primary-light);
+}
+
+.btn-sketch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--dark);
+}
+
+.btn-sketch.secondary {
+  background: var(--white);
+}
+.btn-sketch.secondary:hover {
+  background: var(--light-gray);
+}
+
+.btn-sketch.accent {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-sketch.accent:hover {
+  background: var(--accent-light);
+  color: var(--dark);
+}
+
+.btn-sketch.sm {
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-width: 2px;
+  box-shadow: 2px 2px 0px var(--dark);
+}
+.btn-sketch.sm:hover {
+  box-shadow: 4px 4px 0px var(--dark);
+}
+.btn-sketch.sm:active {
+  box-shadow: 1px 1px 0px var(--dark);
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+.input-sketch {
+  width: 100%;
+  padding: 0.75rem;
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius-soft);
+  background-color: var(--white);
+  color: var(--dark);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-sketch:focus {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.select-sketch {
+  width: 100%;
+  padding: 0.75rem;
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius-soft);
+  background-color: var(--white);
+  color: var(--dark);
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+}
+
+.select-sketch:focus {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+/* Sketchy Checkbox */
+.checkbox-container {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 26px;
+  width: 26px;
+  border: 3px solid var(--dark);
+  border-radius: 4px;
+  background-color: var(--white);
+  margin-right: 0.75rem;
+  position: relative;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  background-color: var(--primary-light);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--primary);
+}
+
+.checkmark::after {
+  content: "✓";
+  position: absolute;
+  font-family: var(--font-hand);
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: var(--dark);
+  display: none;
+  top: -4px;
+}
+
+.checkbox-container input:checked ~ .checkmark::after {
+  display: block;
+}
+
+/* Todo Items & Lists */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  width: 100%;
+}
+
+.todo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius);
+  box-shadow: 4px 4px 0px var(--dark);
+  transition: all 0.2s ease-in-out;
+  text-align: left;
+}
+
+.todo-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--dark);
+}
+
+.todo-item.completed {
+  opacity: 0.75;
+  background-color: var(--light-gray);
+  box-shadow: 2px 2px 0px var(--dark);
+  transform: translate(1px, 1px);
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: #666;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.todo-title {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #555;
+  align-items: center;
+}
+
+.todo-badge {
+  font-family: var(--font-hand);
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--dark);
+  border-radius: 4px;
+}
+
+.badge-low { background-color: #D2FFD6; }
+.badge-medium { background-color: #FEFDCC; }
+.badge-high { background-color: #FFD2D2; }
+
+.badge-category {
+  background-color: var(--white);
+  border-style: dashed;
+}
+
+/* Subtask list styling */
+.subtasks-wrapper {
+  border-top: 1px dashed var(--dark);
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+}
+
+.subtask-item.completed {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.subtask-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--dark);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.subtask-checkbox.checked {
+  background-color: var(--primary);
+}
+
+/* Sticky Note Grid Mode */
+.sticky-note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.sticky-note {
+  border: 3px solid var(--dark);
+  box-shadow: 5px 5px 0px var(--dark);
+  padding: 1.25rem;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(var(--rotation, -1deg));
+  border-radius: 4px 4px 4px 4px / 4px 4px 4px 4px;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.sticky-note:hover {
+  transform: scale(1.03) rotate(0deg) translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--dark);
+  z-index: 10;
+}
+
+.sticky-note.completed {
+  opacity: 0.75;
+  background-color: var(--light-gray) !important;
+  box-shadow: 2px 2px 0px var(--dark);
+}
+
+.sticky-note.completed .todo-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.w-full { width: 100%; }
+
+/* Hand-drawn sketchy notification/alert */
+.sketch-alert {
+  background-color: var(--accent-light);
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius-soft);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-hand);
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sketch-alert.success {
+  background-color: var(--primary-light);
+}
+
+/* Animations */
+@keyframes scribble {
+  0% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.01) rotate(1deg); }
+  100% { transform: scale(1) rotate(-1deg); }
+}
+
+.scribble-animation {
+  animation: scribble 3s ease-in-out infinite;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Theme selector widget */
+.theme-selector-widget {
+  display: flex;
+  gap: 0.4rem;
+  background: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: var(--sketch-border-radius-soft);
+  padding: 0.4rem;
+  box-shadow: 3px 3px 0px var(--dark);
+}
+
+.theme-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--dark);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.theme-dot:hover {
+  transform: scale(1.2);
+}
+
+.theme-dot.active {
+  transform: scale(1.1);
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+
+/* Modal styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(18, 18, 18, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: var(--white);
+  border: 4px solid var(--dark);
+  border-radius: var(--sketch-border-radius);
+  box-shadow: 8px 8px 0px var(--dark);
+  max-width: 500px;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Progress sketch */
+.progress-bar-sketch {
+  width: 100%;
+  height: 16px;
+  border: 3px solid var(--dark);
+  background: var(--white);
+  border-radius: var(--sketch-border-radius-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill-sketch {
+  height: 100%;
+  background: var(--primary);
+  border-right: 3px solid var(--dark);
+  transition: width 0.3s ease-in-out;
+  /* Diagonal sketch lines background pattern */
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 5px,
+    rgba(18, 18, 18, 0.15) 5px,
+    rgba(18, 18, 18, 0.15) 10px
+  );
+}
+
+/* Auth Pages Specific styles */
+.auth-container {
+  max-width: 420px;
+  width: 100%;
+  margin: 4rem auto;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+}
+
+.auth-switch span {
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Sticky Note Ribbon / Tape effect */
+.sticky-note-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 90px;
+  height: 24px;
+  background-color: rgba(250, 240, 200, 0.65);
+  border: 1.5px dashed rgba(18, 18, 18, 0.4);
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.05);
+  z-index: 2;
+}
+
+/* Mobile Responsiveness adjustments */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+  .sketch-card {
+    padding: 1rem;
+  }
+  .sticky-note-grid {
+    grid-template-columns: 1fr;
+  }
+}
